@@ -9,8 +9,8 @@
             --rio-blue: #002D5E; --rio-light: #004A8D; --accent-bronze: #8C6239;
             --bg-body: #F4F7FA; --bg-card: #FFFFFF; --text-main: #1E293B;
             --text-muted: #64748B; --border-color: #E2E8F0;
-            --dia-bg: #FEF9E7; --dia-text: #92600A; --dia-border: #F3E2A8;
-            --noite-bg: #E8EEF9; --noite-text: #2B4A85; --noite-border: #C5D3EE;
+            --dia-bg: #F1F5F9; --dia-text: #475569; --dia-border: #CBD5E1;
+            --noite-bg: #E2E8F0; --noite-text: #334155; --noite-border: #94A3B8;
         }
         * { margin:0; padding:0; box-sizing:border-box; }
         body { background-color: var(--bg-body); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--text-main); display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; padding: 12px; }
@@ -38,7 +38,7 @@
         .calendar-grid-table th { background-color: var(--rio-blue); color: #FFF; font-size: 12px; font-weight: 700; text-transform: uppercase; padding: 8px 2px; text-align: center; border: 1px solid var(--rio-blue); }
         .calendar-grid-table td { border: 1px solid var(--border-color); vertical-align: top; padding: 6px 4px; height: auto; min-height: 90px; background-color: #FFF; overflow: hidden; word-wrap: break-word; }
         .calendar-grid-table .empty-cell { background-color: #F8FAFC; min-height: 40px; }
-        .calendar-grid-table td.today-cell { background-color: #FFFBEB !important; border: 2px solid #F59E0B !important; }
+        .calendar-grid-table td.today-cell { background-color: #F1F5F9 !important; border: 2px solid #64748B !important; }
         .date-num { font-weight: 700; font-size: 13px; color: #64748B; margin-bottom: 2px; }
         .shift-block { border-radius: 6px; padding: 4px 5px; margin-top: 4px; border: 1px solid transparent; }
         .shift-dia { background: var(--dia-bg); border-color: var(--dia-border); }
@@ -47,15 +47,15 @@
         .shift-dia .shift-label { color: var(--dia-text); }
         .shift-noite .shift-label { color: var(--noite-text); }
         .coord { display: block; font-size: 11px; font-weight: 900; text-transform: uppercase; padding: 3px 6px; border-radius: 6px; margin-bottom: 4px; letter-spacing: 0.3px; border: 2px solid; }
-        .shift-dia .coord { background: #F59E0B; border-color: #B45309; color: #FFF; }
-        .shift-noite .coord { background: var(--rio-blue); border-color: #0B1F3F; color: #FFF; }
+        .shift-dia .coord { background: #475569; border-color: #334155; color: #FFF; }
+        .shift-noite .coord { background: #1E293B; border-color: #0F172A; color: #FFF; }
         .coord small { display: block; font-size: 8px; font-weight: 700; opacity: 0.85; letter-spacing: 0.8px; }
         .coord-empty { display: block; font-size: 10px; color: #94A3B8; font-style: italic; margin-bottom: 4px; }
         .badges-list { display: flex; flex-wrap: wrap; gap: 3px; }
         .badge { font-size: 10px; font-weight: 700; color: #FFF; padding: 2px 8px; border-radius: 12px; text-transform: uppercase; white-space: nowrap; user-select: none; display: inline-block; border: 2px solid rgba(255,255,255,0.2); text-shadow: 0 1px 2px rgba(0,0,0,0.2); }
         .mobile-list-view { display: none; flex-direction: column; gap: 10px; padding: 6px; width: 100%; }
         .mobile-card { background: #FFF; border: 1px solid var(--border-color); border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 4px; }
-        .mobile-card.today-card { border: 2px solid #F59E0B !important; background-color: #FFFBEB !important; }
+        .mobile-card.today-card { border: 2px solid #64748B !important; background-color: #F1F5F9 !important; }
         .mobile-card-header { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
         .mobile-day-name { font-size: 13px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
         .mobile-card .coord { font-size: 13px; }
@@ -71,7 +71,7 @@
         .group-title.g-noite { background: var(--noite-bg); color: var(--noite-text); }
         .team-section { border: 1px solid var(--border-color); border-radius: 12px; padding: 12px; margin-bottom: 10px; background: #FAFBFC; }
         .team-section h3 { font-size: 13px; color: var(--rio-blue); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.4px; }
-        .team-section.t-coord { border-left: 5px solid #F59E0B; }
+        .team-section.t-coord { border-left: 5px solid #64748B; }
         .field-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
         .field { display: flex; flex-direction: column; gap: 4px; flex: 1 1 200px; }
         .field label { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
@@ -87,8 +87,8 @@
         .legend-container { display: flex; gap: 12px; font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; flex-wrap: wrap; }
         .legend-item { display: flex; align-items: center; gap: 4px; }
         .l-dot { width: 12px; height: 12px; border-radius: 50%; }
-        .l-dia { background: var(--dia-bg); border: 2px solid #E8C65A; } .l-noite { background: var(--noite-bg); border: 2px solid #7C97D1; }
-        .l-today { background-color: #FFFBEB; border: 2px solid #F59E0B; } .l-coord { background: #F59E0B; border: 2px solid #B45309; }
+        .l-dia { background: var(--dia-bg); border: 2px solid #94A3B8; } .l-noite { background: var(--noite-bg); border: 2px solid #64748B; }
+        .l-today { background-color: #F1F5F9; border: 2px solid #64748B; } .l-coord { background: #64748B; border: 2px solid #334155; }
         .credit-footer { font-size: 11px; color: var(--text-muted); }
         #edit-staff-btn { display: none; }
         @media (max-width: 768px) {
@@ -261,7 +261,7 @@
             const hue = Math.abs(hash % 360);
             const sat = 65 + Math.abs(hash % 15);
             const light = 38 + Math.abs(hash % 12);
-            return `hsl(${hue}, ${sat}%, ${light}%)`;
+            return "#64748B";
         }
         function escapeHtml(text) {
             return String(text ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#039;");
