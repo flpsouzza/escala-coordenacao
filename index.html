@@ -6,7 +6,7 @@
     <title>Escala 12h - Dia e Noite</title>
     <style>
         :root {
-            --rio-blue: #002D5E; --rio-light: #004A8D; --accent-bronze: #8C6239;
+            --rio-blue: #1E293B; --rio-light: #334155; --accent-bronze: #64748B;
             --bg-body: #F4F7FA; --bg-card: #FFFFFF; --text-main: #1E293B;
             --text-muted: #64748B; --border-color: #E2E8F0;
             --dia-bg: #F1F5F9; --dia-text: #475569; --dia-border: #CBD5E1;
@@ -98,6 +98,21 @@
             .auth-container h2, .auth-divider { display: none; }
             .auth-container .auth-input { flex: 1 1 130px; width: auto; min-width: 0; padding: 8px 10px; font-size: 14px; }
             .auth-container .auth-btn { flex: 1 1 45%; width: auto; padding: 8px; font-size: 13px; margin-top: 0; }
+            .view-controls { display: none; }
+            #main-grid-view { display: none !important; }
+            #main-list-view { display: flex !important; gap: 4px; padding: 4px 0; }
+            .calendar-content { padding: 4px; overflow-x: hidden; }
+            header { padding: 10px; gap: 6px; }
+            .toolbar { padding: 6px; gap: 6px; }
+            .mobile-card { display: grid; grid-template-columns: 34px 1fr 1fr; gap: 4px; align-items: start; padding: 5px; border-radius: 8px; }
+            .mobile-card-header { flex-direction: column; gap: 0; align-items: center; padding-top: 2px; }
+            .mobile-day-name { font-size: 9px; }
+            .mobile-card .date-num { font-size: 15px; color: var(--text-main); margin: 0; }
+            .mobile-card .shift-block { margin-top: 0; padding: 3px 4px; min-width: 0; }
+            .mobile-card .shift-label { font-size: 8px; margin-bottom: 2px; }
+            .mobile-card .coord { font-size: 10px; padding: 2px 4px; margin-bottom: 3px; }
+            .mobile-card .coord small { font-size: 7px; }
+            .mobile-card .badge { font-size: 9px; padding: 1px 5px; }
             .calendar-grid-table { min-width: 680px; } .badge { font-size: 9px; padding: 2px 6px; } .modal-content { padding: 16px; }
             .top-bar-header { font-size: 14px; } .title-block .month-title { font-size: 24px; }
         }
@@ -128,7 +143,7 @@
             <div class="title-block">
                 <div class="month-title" id="month-label">Dezembro</div>
                 <div class="year-title" id="year-label">2026</div>
-                <button id="edit-staff-btn" class="btn-action" style="margin-top: 10px;">📝 Editar Escala</button>
+                <button id="edit-staff-btn" class="btn-action" style="margin-top: 10px;">Editar Escala</button>
             </div>
         </header>
 
@@ -158,8 +173,8 @@
 
         <footer>
             <div class="legend-container">
-                <div class="legend-item"><div class="l-dot l-dia"></div> ☀️ Dia 07h–19h</div>
-                <div class="legend-item"><div class="l-dot l-noite"></div> 🌙 Noite 19h–07h (dia seguinte)</div>
+                <div class="legend-item"><div class="l-dot l-dia"></div> Dia 07h–19h</div>
+                <div class="legend-item"><div class="l-dot l-noite"></div> Noite 19h–07h (dia seguinte)</div>
                 <div class="legend-item"><div class="l-dot l-coord"></div> Coordenador</div>
                 <div class="legend-item"><div class="l-dot l-today"></div> Hoje</div>
             </div>
@@ -170,7 +185,7 @@
     <!-- ========== MODAL DE EDIÇÃO DA ESCALA ========== -->
     <div class="modal-overlay" id="edit-modal">
         <div class="modal-content">
-            <h2>📝 Editar Escala</h2>
+            <h2>Editar Escala</h2>
             <p class="intro">
                 Cada pessoa trabalha <strong>2 dias seguidos</strong> (12h) e folga <strong>2 dias</strong>.<br>
                 Troque os nomes (separados por vírgula) e o <strong>1º dia de trabalho</strong> de cada grupo.
@@ -178,7 +193,7 @@
             <div id="teams-editor"></div>
             <div class="modal-buttons">
                 <button class="btn-cancel" id="edit-cancel-btn">Cancelar</button>
-                <button class="btn-save" id="edit-save-btn">💾 Salvar</button>
+                <button class="btn-save" id="edit-save-btn">Salvar</button>
             </div>
         </div>
     </div>
@@ -332,7 +347,7 @@
         });
 
         function shiftHtml(kind, data) {
-            const title = kind === "dia" ? "☀️ Dia · 07h–19h" : "🌙 Noite · 19h–07h";
+            const title = kind === "dia" ? "Dia · 07h–19h" : "Noite · 19h–07h";
             const coord = data.coord.length
                 ? data.coord.map(n => `<span class="coord"><small>COORDENADOR</small>${escapeHtml(n)}</span>`).join("")
                 : `<span class="coord-empty">(sem coordenador)</span>`;
@@ -433,7 +448,7 @@
             const isCoord = t.papel === 'coord';
             return `
                 <div class="team-section ${isCoord ? 't-coord' : ''}" data-id="${t.id}">
-                    <h3>${isCoord ? '⭐ Coordenador' : '👥 Assistentes'}</h3>
+                    <h3>${isCoord ? 'Coordenador' : 'Assistentes'}</h3>
                     <div class="field-row">
                         <div class="field">
                             <label>${isCoord ? 'Nome do coordenador' : 'Nomes (separe por vírgula)'}</label>
@@ -450,8 +465,8 @@
         function openEditModal() {
             if (!sessionUser) { alert("Faça login para editar a escala."); return; }
             const groups = [
-                { turno: "dia",   cls: "g-dia",   title: "☀️ Turno do dia · 07h às 19h" },
-                { turno: "noite", cls: "g-noite", title: "🌙 Turno da noite · 19h às 07h (dia seguinte)" }
+                { turno: "dia",   cls: "g-dia",   title: "Turno do dia · 07h às 19h" },
+                { turno: "noite", cls: "g-noite", title: "Turno da noite · 19h às 07h (dia seguinte)" }
             ];
             teamsEditor.innerHTML = groups.map(g =>
                 `<div class="group-title ${g.cls}">${g.title}</div>` +
@@ -471,7 +486,7 @@
             });
             if (await saveStaffConfig(newTeams)) {
                 closeEditModal();
-                alert('✅ Escala atualizada!');
+                alert('Escala atualizada!');
             }
         }
 
