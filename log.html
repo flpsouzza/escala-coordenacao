@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Histórico de anotações</title>
+<style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { background:#F4F7FA; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; color:#1E293B; padding:12px; display:flex; justify-content:center; }
+    .box { width:100%; max-width:1000px; background:#FFF; border-radius:16px; box-shadow:0 10px 25px rgba(0,0,0,0.05); overflow:hidden; }
+    .top { background:#1E293B; color:#FFF; padding:14px; display:flex; justify-content:space-between; align-items:center; gap:10px; }
+    .top h1 { font-size:15px; text-transform:uppercase; letter-spacing:2px; }
+    .top a { color:#FFF; font-size:13px; font-weight:700; text-decoration:underline; }
+    .info { padding:10px 14px; font-size:12px; color:#64748B; border-bottom:1px solid #E2E8F0; }
+    table { width:100%; border-collapse:collapse; font-size:14px; }
+    th { text-align:left; font-size:11px; text-transform:uppercase; color:#64748B; padding:8px 10px; background:#F8FAFC; border-bottom:1px solid #E2E8F0; }
+    td { padding:8px 10px; border-bottom:1px solid #E2E8F0; vertical-align:top; overflow-wrap:anywhere; }
+    .tag { display:inline-block; font-size:11px; font-weight:800; text-transform:uppercase; padding:2px 8px; border-radius:10px; }
+    .criou { background:#E2E8F0; color:#334155; }
+    .apagou { background:#334155; color:#FFF; }
+    .empty { text-align:center; padding:24px; color:#64748B; }
+    @media (max-width:640px) { th:nth-child(4), td:nth-child(4) { display:none; } table { font-size:13px; } }
+</style>
+</head>
+<body>
+<div class="box">
+    <div class="top"><h1>Histórico de anotações</h1><a href="./">Voltar à escala</a></div>
+    <div class="info">Registro de quem escreveu e de quem apagou cada anotação (nomes informados por quem usou a página). Mostra os últimos 500 registros.</div>
+    <table>
+        <thead><tr><th>Quando</th><th>Ação</th><th>Quem</th><th>Dia da anotação</th><th>Texto</th></tr></thead>
+        <tbody id="rows"><tr><td colspan="5" class="empty">Carregando...</td></tr></tbody>
+    </table>
+</div>
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-app.js";
+    import { getFirestore, collection, query, orderBy, limit, onSnapshot } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-firestore.js";
+    const app = initializeApp({
+        apiKey: "AIzaSyAWzxdzAi8u0oz-NFQcTxxwt6kI-8y72hQ",
+        authDomain: "escalaaberta-d968c.firebaseapp.com",
+        projectId: "escalaaberta-d968c",
+        storageBucket: "escalaaberta-d968c.firebasestorage.app",
+        messagingSenderId: "259093020146",
+        appId: "1:259093020146:web:86ea2cbf2789e0937f3f6b"
+    });
+    const db = getFirestore(app);
+    const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+    const fmtDay = k => { const p = (k || "").split("-"); return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : esc(k); };
+    const rows = document.getElementById("rows");
+    onSnapshot(query(collection(db, "logs"), orderBy("em", "desc"), limit(500)), snap => {
+        if (snap.empty) { rows.innerHTML = '<tr><td colspan="5" class="empty">Nenhum registro ainda.</td></tr>'; return; }
+        rows.innerHTML = snap.docs.map(d => {
+            const x = d.data({ serverTimestamps: "estimate" });
+            const when = x.em ? x.em.toDate().toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" }) : "";
+            const apagou = x.acao === "apagou";
+            const extra = apagou && x.autorOriginal ? `<br><small>escrita por ${esc(x.autorOriginal)}</small>` : "";
+            return `<tr><td>${esc(when)}</td><td><span class="tag ${apagou ? "apagou" : "criou"}">${apagou ? "Apagou" : "Escreveu"}</span></td><td>${esc(x.autor)}${extra}</td><td>${fmtDay(x.data)}</td><td>${esc(x.texto)}</td></tr>`;
+        }).join("");
+    }, err => { rows.innerHTML = `<tr><td colspan="5" class="empty">Não foi possível carregar (${esc(err.code)}).</td></tr>`; });
+</script>
+</body>
+</html>
