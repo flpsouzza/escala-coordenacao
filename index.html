@@ -90,6 +90,19 @@
         .l-dia { background: var(--dia-bg); border: 2px solid #94A3B8; } .l-noite { background: var(--noite-bg); border: 2px solid #64748B; }
         .l-today { background-color: #F1F5F9; border: 2px solid #64748B; } .l-coord { background: #64748B; border: 2px solid #334155; }
         .credit-footer { font-size: 11px; color: var(--text-muted); }
+        .filter-control { display: flex; }
+        .filter-panel { display: none; padding: 10px 14px; background: #FFF; border-bottom: 1px solid var(--border-color); }
+        .filter-panel.open { display: block; }
+        .filter-actions { display: flex; gap: 6px; margin-bottom: 8px; }
+        .filter-actions .btn-action { padding: 5px 12px; font-size: 11px; }
+        .chip-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 8px; }
+        .chip-label { font-size: 10px; font-weight: 800; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.5px; width: 100%; }
+        .chip { border: 1px solid #94A3B8; background: #FFF; color: #64748B; border-radius: 16px; padding: 5px 12px; font-size: 13px; cursor: pointer; text-decoration: line-through; touch-action: manipulation; }
+        .chip.on { background: #475569; border-color: #334155; color: #FFF; text-decoration: none; font-weight: 700; }
+        .shift-none { min-height: 1px; }
+        .calendar-grid-table .shift-none { display: none; }
+        .filter-empty { text-align: center; color: var(--text-muted); padding: 20px; font-size: 14px; }
+        .dim-cell { background-color: #F8FAFC !important; }
         #edit-staff-btn { display: none; }
         @media (max-width: 768px) {
             /* Login compacto no topo (só mobile) */
@@ -171,6 +184,16 @@
                 <select id="jump-year-select"></select>
                 <button class="btn-action" id="jump-submit-btn">Ir</button>
             </div>
+            <div class="filter-control">
+                <button class="btn-action" id="filter-btn">Filtrar nomes</button>
+            </div>
+        </div>
+        <div class="filter-panel" id="filter-panel">
+            <div class="filter-actions">
+                <button class="btn-action" id="filter-all">Todos</button>
+                <button class="btn-action" id="filter-none">Nenhum</button>
+            </div>
+            <div id="filter-chips"></div>
         </div>
 
         <div class="calendar-content">
@@ -356,12 +379,44 @@
             const opt = document.createElement("option"); opt.value = i; opt.innerText = m; monthSelect.appendChild(opt);
         });
 
+        // ========== FILTRO DE NOMES (por visitante, salvo no navegador) ==========
+        const FILTER_KEY = "escala_nomes_ocultos";
+        let hiddenNames = new Set();
+        try { hiddenNames = new Set(JSON.parse(localStorage.getItem(FILTER_KEY) || "[]")); } catch (e) {}
+        function saveHidden() { try { localStorage.setItem(FILTER_KEY, JSON.stringify([...hiddenNames])); } catch (e) {} }
+        function allNames() {
+            const byRole = { coord: new Set(), assist: new Set() };
+            teams.forEach(t => (t.nomes || []).forEach(n => byRole[t.papel].add(n)));
+            const sort = set => [...set].sort((a, b) => a.localeCompare(b, "pt-BR"));
+            return { coord: sort(byRole.coord), assist: sort(byRole.assist) };
+        }
+        function filterActive() {
+            const a = allNames();
+            return [...a.coord, ...a.assist].some(n => hiddenNames.has(n));
+        }
+        function renderFilterPanel() {
+            const a = allNames();
+            const chip = n => `<button type="button" class="chip ${hiddenNames.has(n) ? "" : "on"}" data-name="${escapeHtml(n)}" aria-pressed="${!hiddenNames.has(n)}">${escapeHtml(n)}</button>`;
+            document.getElementById("filter-chips").innerHTML =
+                `<div class="chip-group"><span class="chip-label">Coordenadores</span>${a.coord.map(chip).join("")}</div>` +
+                `<div class="chip-group"><span class="chip-label">Assistentes</span>${a.assist.map(chip).join("")}</div>`;
+            const all = [...a.coord, ...a.assist];
+            const shown = all.filter(n => !hiddenNames.has(n)).length;
+            const btn = document.getElementById("filter-btn");
+            btn.innerText = shown < all.length ? `Filtrar nomes (${shown}/${all.length})` : "Filtrar nomes";
+            btn.classList.toggle("active", shown < all.length);
+        }
+
         function shiftHtml(kind, data) {
+            const active = filterActive();
+            const vCoord = data.coord.filter(n => !hiddenNames.has(n));
+            const vAssist = data.assist.filter(n => !hiddenNames.has(n));
+            if (active && !vCoord.length && !vAssist.length) return `<div class="shift-none"></div>`;
             const title = kind === "dia" ? "Dia · 07h–19h" : "Noite · 19h–07h";
-            const coord = data.coord.length
-                ? data.coord.map(n => `<span class="coord"><small>COORDENADOR</small>${escapeHtml(n)}</span>`).join("")
-                : `<span class="coord-empty">(sem coordenador)</span>`;
-            const assist = data.assist.map(n => `<span class="badge" style="background-color:${getColorForName(n)};">${escapeHtml(n)}</span>`).join("");
+            const coord = vCoord.length
+                ? vCoord.map(n => `<span class="coord"><small>COORDENADOR</small>${escapeHtml(n)}</span>`).join("")
+                : (active ? "" : `<span class="coord-empty">(sem coordenador)</span>`);
+            const assist = vAssist.map(n => `<span class="badge" style="background-color:${getColorForName(n)};">${escapeHtml(n)}</span>`).join("");
             return `<div class="shift-block shift-${kind}"><span class="shift-label">${title}</span>${coord}<div class="badges-list">${assist}</div></div>`;
         }
 
@@ -369,6 +424,8 @@
             const firstDay = new Date(activeYear, activeMonth, 1).getDay();
             const daysInMonth = new Date(activeYear, activeMonth + 1, 0).getDate();
             const today = new Date();
+            renderFilterPanel();
+            const fActive = filterActive();
 
             document.getElementById("month-label").innerText = monthNamesList[activeMonth];
             document.getElementById("year-label").innerText = activeYear;
@@ -394,14 +451,16 @@
                         const isToday = cur === today.getDate() && activeYear === today.getFullYear() && activeMonth === today.getMonth();
                         const shifts = getShiftsForDate(teams, activeYear, activeMonth, cur);
                         const inner = shiftHtml("dia", shifts.dia) + shiftHtml("noite", shifts.noite);
+                        const anyVisible = [...shifts.dia.coord, ...shifts.dia.assist, ...shifts.noite.coord, ...shifts.noite.assist].some(n => !hiddenNames.has(n));
 
                         if (isToday) td.classList.add("today-cell");
+                        if (fActive && !anyVisible) td.classList.add("dim-cell");
                         td.innerHTML = `<div class="date-num">${cur}</div>${inner}`;
 
                         const card = document.createElement("div");
                         card.className = `mobile-card ${isToday ? 'today-card' : ''}`;
                         card.innerHTML = `<div class="mobile-card-header"><span class="mobile-day-name">${dayNamesList[d]}</span><span class="date-num">${cur}</span></div>${inner}`;
-                        listView.appendChild(card);
+                        if (!fActive || anyVisible) listView.appendChild(card);
                         dayNum++;
                     }
                     tr.appendChild(td);
@@ -409,6 +468,7 @@
                 if (hasData) tbody.appendChild(tr);
                 if (dayNum > daysInMonth) break;
             }
+            if (!listView.children.length) listView.innerHTML = '<div class="filter-empty">Nenhum dia com os nomes selecionados neste mês.</div>';
         }
 
         // ========== LOGIN ==========
@@ -535,6 +595,19 @@
             activeYear = parseInt(yearSelect.value, 10);
             buildCalendar();
         };
+
+        // ========== FILTRO: EVENTOS ==========
+        document.getElementById("filter-btn").onclick = () => document.getElementById("filter-panel").classList.toggle("open");
+        document.getElementById("filter-all").onclick = () => { hiddenNames.clear(); saveHidden(); buildCalendar(); };
+        document.getElementById("filter-none").onclick = () => {
+            const a = allNames(); [...a.coord, ...a.assist].forEach(n => hiddenNames.add(n)); saveHidden(); buildCalendar();
+        };
+        document.getElementById("filter-chips").addEventListener("click", (e) => {
+            const chip = e.target.closest(".chip"); if (!chip) return;
+            const n = chip.dataset.name;
+            if (hiddenNames.has(n)) hiddenNames.delete(n); else hiddenNames.add(n);
+            saveHidden(); buildCalendar();
+        });
 
         onAuthStateChanged(auth, async (user) => {
             if (user) {
