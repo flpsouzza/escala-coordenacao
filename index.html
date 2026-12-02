@@ -8,10 +8,9 @@
         :root {
             --rio-blue: #002D5E; --rio-light: #004A8D; --accent-bronze: #8C6239;
             --bg-body: #F4F7FA; --bg-card: #FFFFFF; --text-main: #1E293B;
-            --text-muted: #64748B; --border-color: #E2E8F0; --bg-annotated: #F0FDF4;
-            --border-annotated: #BBF7D0;
-            --dia-bg: #FEF9E7; --dia-text: #92600A;
-            --noite-bg: #E8EEF9; --noite-text: #2B4A85;
+            --text-muted: #64748B; --border-color: #E2E8F0;
+            --dia-bg: #FEF9E7; --dia-text: #92600A; --dia-border: #F3E2A8;
+            --noite-bg: #E8EEF9; --noite-text: #2B4A85; --noite-border: #C5D3EE;
         }
         * { margin:0; padding:0; box-sizing:border-box; }
         body { background-color: var(--bg-body); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--text-main); display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; padding: 12px; }
@@ -35,66 +34,48 @@
         .btn-action { background-color: #FFF; color: var(--rio-blue); border: 1.5px solid var(--rio-blue); padding: 8px 16px; font-size: 13px; font-weight: 700; cursor: pointer; border-radius: 20px; transition: all 0.2s ease; text-transform: uppercase; touch-action: manipulation; }
         .btn-action:hover, .btn-action.active { background-color: var(--rio-blue); color: #FFF; }
         .calendar-content { padding: 8px; width: 100%; overflow-x: auto; }
-        .calendar-grid-table { width: 100%; min-width: 700px; border-collapse: collapse; border: 1px solid var(--border-color); border-radius: 12px; overflow: hidden; table-layout: fixed; }
+        .calendar-grid-table { width: 100%; min-width: 760px; border-collapse: collapse; border: 1px solid var(--border-color); border-radius: 12px; overflow: hidden; table-layout: fixed; }
         .calendar-grid-table th { background-color: var(--rio-blue); color: #FFF; font-size: 12px; font-weight: 700; text-transform: uppercase; padding: 8px 2px; text-align: center; border: 1px solid var(--rio-blue); }
         .calendar-grid-table td { border: 1px solid var(--border-color); vertical-align: top; padding: 6px 4px; height: auto; min-height: 90px; background-color: #FFF; overflow: hidden; word-wrap: break-word; }
         .calendar-grid-table .empty-cell { background-color: #F8FAFC; min-height: 40px; }
-        .calendar-grid-table td.annotated-cell { background-color: var(--bg-annotated) !important; border-color: var(--border-annotated) !important; }
         .calendar-grid-table td.today-cell { background-color: #FFFBEB !important; border: 2px solid #F59E0B !important; }
-        .date-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px; }
-        .date-num { font-weight: 700; font-size: 13px; color: #64748B; }
-        .shift-block { border-radius: 6px; padding: 3px 4px; margin-top: 3px; }
-        .shift-dia { background: var(--dia-bg); }
-        .shift-noite { background: var(--noite-bg); }
-        .shift-label { display: block; font-size: 9px; font-weight: 900; letter-spacing: 0.6px; text-transform: uppercase; margin-bottom: 2px; }
+        .date-num { font-weight: 700; font-size: 13px; color: #64748B; margin-bottom: 2px; }
+        .shift-block { border-radius: 6px; padding: 4px 5px; margin-top: 4px; border: 1px solid transparent; }
+        .shift-dia { background: var(--dia-bg); border-color: var(--dia-border); }
+        .shift-noite { background: var(--noite-bg); border-color: var(--noite-border); }
+        .shift-label { display: block; font-size: 9px; font-weight: 900; letter-spacing: 0.6px; text-transform: uppercase; margin-bottom: 3px; }
         .shift-dia .shift-label { color: var(--dia-text); }
         .shift-noite .shift-label { color: var(--noite-text); }
-        .badges-list { display: flex; flex-wrap: wrap; gap: 4px; }
+        .coord { display: block; font-size: 11px; font-weight: 900; text-transform: uppercase; padding: 3px 6px; border-radius: 6px; margin-bottom: 4px; letter-spacing: 0.3px; border: 2px solid; }
+        .shift-dia .coord { background: #F59E0B; border-color: #B45309; color: #FFF; }
+        .shift-noite .coord { background: var(--rio-blue); border-color: #0B1F3F; color: #FFF; }
+        .coord small { display: block; font-size: 8px; font-weight: 700; opacity: 0.85; letter-spacing: 0.8px; }
+        .coord-empty { display: block; font-size: 10px; color: #94A3B8; font-style: italic; margin-bottom: 4px; }
+        .badges-list { display: flex; flex-wrap: wrap; gap: 3px; }
         .badge { font-size: 10px; font-weight: 700; color: #FFF; padding: 2px 8px; border-radius: 12px; text-transform: uppercase; white-space: nowrap; user-select: none; display: inline-block; border: 2px solid rgba(255,255,255,0.2); text-shadow: 0 1px 2px rgba(0,0,0,0.2); }
-        .badge-empty { font-size: 10px; color: #94A3B8; padding: 2px 4px; font-style: italic; }
-        .note-preview { font-size: 12px; line-height: 1.4; margin: 4px 0 2px 0; padding: 4px 6px; background: #F8FAFC; border-radius: 4px; max-height: 60px; overflow-y: auto; word-wrap: break-word; cursor: pointer; border: 1px solid transparent; transition: 0.15s; }
-        .note-preview:hover { background: #F1F5F9; border-color: #CBD5E1; } .note-preview:empty { display: none; }
-        .edit-note-btn { background: transparent; border: none; color: var(--rio-light); font-size: 16px; cursor: pointer; padding: 2px 6px; border-radius: 4px; touch-action: manipulation; line-height: 1; }
-        .edit-note-btn:hover { background: #E2E8F0; }
         .mobile-list-view { display: none; flex-direction: column; gap: 10px; padding: 6px; width: 100%; }
         .mobile-card { background: #FFF; border: 1px solid var(--border-color); border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 4px; }
-        .mobile-card.annotated-card { background-color: var(--bg-annotated) !important; border-color: var(--border-annotated) !important; }
         .mobile-card.today-card { border: 2px solid #F59E0B !important; background-color: #FFFBEB !important; }
         .mobile-card-header { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
         .mobile-day-name { font-size: 13px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
+        .mobile-card .coord { font-size: 13px; }
+        .mobile-card .badge { font-size: 11px; }
+
         .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 9999; justify-content: center; align-items: center; padding: 16px; }
         .modal-overlay.active { display: flex; }
-        .modal-content { background: #FFF; border-radius: 16px; padding: 20px; max-width: 750px; width: 100%; max-height: 95vh; overflow-y: auto; display: flex; flex-direction: column; box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
-        .modal-content h2 { color: var(--rio-blue); margin-bottom: 12px; font-size: 20px; text-align: center; flex-shrink: 0; }
-        .modal-toolbar { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 12px; background: #F1F5F9; border-radius: 10px; border: 1px solid var(--border-color); flex-shrink: 0; justify-content: center; align-items: center; }
-        .modal-toolbar button { background: #FFF; border: 1px solid #CBD5E1; border-radius: 8px; padding: 8px 14px; font-size: 15px; font-weight: 700; cursor: pointer; min-width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; touch-action: manipulation; }
-        .modal-toolbar button:hover { background: #E2E8F0; }
-        .modal-toolbar input[type="color"] { width: 44px; height: 44px; padding: 4px; border: 1px solid #CBD5E1; border-radius: 8px; cursor: pointer; background: #FFF; }
-        .modal-toolbar select { padding: 6px 10px; border: 1px solid #CBD5E1; border-radius: 8px; font-size: 14px; background: #FFF; height: 44px; }
-        .modal-toolbar .separator { width: 1px; height: 30px; background: #CBD5E1; margin: 0 4px; }
-        .modal-toolbar .btn-clear { color: #B91C1C; }
-        .modal-editor { flex: 1; min-height: 200px; max-height: 50vh; border: 1px solid var(--border-color); border-radius: 10px; padding: 14px; margin: 12px 0; overflow-y: auto; font-size: 16px; line-height: 1.7; background: #FFF; outline: none; word-wrap: break-word; }
-        .modal-editor:empty::before { content: "Digite sua anotação aqui..."; color: #94A3B8; }
-        .modal-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; flex-shrink: 0; padding-top: 8px; }
-        .modal-actions .left-group { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-        .modal-actions .left-group label { font-size: 13px; font-weight: 600; color: var(--text-muted); }
-        .modal-actions .left-group input { width: 60px; padding: 6px 8px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 14px; text-align: center; }
-        .modal-actions .left-group button { background: #FEE2E2; color: #B91C1C; border: none; padding: 6px 14px; border-radius: 6px; font-weight: 700; cursor: pointer; font-size: 13px; }
-        .modal-actions .right-group { display: flex; gap: 10px; }
-        .modal-actions button { padding: 10px 24px; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 15px; }
-        .btn-save-modal { background: var(--rio-blue); color: #FFF; } .btn-save-modal:hover { background: var(--rio-light); }
-        .btn-cancel-modal { background: #E2E8F0; color: var(--text-main); }
-
-        /* Editor da escala */
+        .modal-content { background: #FFF; border-radius: 16px; padding: 20px; max-width: 800px; width: 100%; max-height: 95vh; overflow-y: auto; display: flex; flex-direction: column; box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+        .modal-content h2 { color: var(--rio-blue); margin-bottom: 12px; font-size: 20px; text-align: center; }
         .intro { color: var(--text-muted); font-size: 14px; margin-bottom: 14px; text-align: center; line-height: 1.5; }
-        .team-section { border: 1px solid var(--border-color); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
-        .team-section.t-dia { background: var(--dia-bg); border-color: #F3E2A8; }
-        .team-section.t-noite { background: var(--noite-bg); border-color: #C5D3EE; }
-        .team-section h3 { font-size: 15px; margin-bottom: 10px; color: var(--rio-blue); }
+        .group-title { font-size: 15px; font-weight: 800; margin: 14px 0 8px; padding: 6px 10px; border-radius: 8px; }
+        .group-title.g-dia { background: var(--dia-bg); color: var(--dia-text); }
+        .group-title.g-noite { background: var(--noite-bg); color: var(--noite-text); }
+        .team-section { border: 1px solid var(--border-color); border-radius: 12px; padding: 12px; margin-bottom: 10px; background: #FAFBFC; }
+        .team-section h3 { font-size: 13px; color: var(--rio-blue); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.4px; }
+        .team-section.t-coord { border-left: 5px solid #F59E0B; }
         .field-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
-        .field { display: flex; flex-direction: column; gap: 4px; flex: 1 1 180px; }
-        .field label { font-size: 12px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
-        .field input { padding: 10px 12px; border: 1px solid var(--border-color); border-radius: 8px; font-size: 15px; outline: none; background: #FFF; width: 100%; }
+        .field { display: flex; flex-direction: column; gap: 4px; flex: 1 1 200px; }
+        .field label { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
+        .field input { padding: 9px 12px; border: 1px solid var(--border-color); border-radius: 8px; font-size: 15px; outline: none; background: #FFF; width: 100%; }
         .field input:focus { border-color: var(--rio-light); }
         .field.small { flex: 0 1 170px; }
         .helper { font-size: 11px; color: var(--text-muted); margin-top: 6px; }
@@ -107,17 +88,15 @@
         .legend-item { display: flex; align-items: center; gap: 4px; }
         .l-dot { width: 12px; height: 12px; border-radius: 50%; }
         .l-dia { background: var(--dia-bg); border: 2px solid #E8C65A; } .l-noite { background: var(--noite-bg); border: 2px solid #7C97D1; }
-        .l-today { background-color: #FFFBEB; border: 2px solid #F59E0B; } .l-annotated { background-color: var(--bg-annotated); border: 1px solid var(--border-annotated); }
+        .l-today { background-color: #FFFBEB; border: 2px solid #F59E0B; } .l-coord { background: #F59E0B; border: 2px solid #B45309; }
         .credit-footer { font-size: 11px; color: var(--text-muted); }
         #edit-staff-btn { display: none; }
         @media (max-width: 768px) {
-            .calendar-grid-table { min-width: 600px; } .badge { font-size: 9px; padding: 2px 6px; } .modal-content { padding: 16px; }
-            .modal-actions { flex-direction: column; align-items: stretch; } .modal-actions .left-group, .modal-actions .right-group { justify-content: center; }
+            .calendar-grid-table { min-width: 680px; } .badge { font-size: 9px; padding: 2px 6px; } .modal-content { padding: 16px; }
             .top-bar-header { font-size: 14px; } .title-block .month-title { font-size: 24px; } .auth-container { padding: 20px; margin-top: 20px; }
-            .modal-toolbar button { min-width: 38px; height: 38px; font-size: 13px; padding: 4px 8px; } .modal-toolbar select, .modal-toolbar input[type="color"] { height: 38px; }
         }
         @media (max-width: 480px) {
-            .calendar-grid-table { min-width: 450px; } .badge { font-size: 8px; padding: 1px 4px; } .btn-action { font-size: 11px; padding: 6px 10px; } .toolbar { padding: 8px; gap: 4px; }
+            .calendar-grid-table { min-width: 560px; } .badge { font-size: 8px; padding: 1px 4px; } .btn-action { font-size: 11px; padding: 6px 10px; } .toolbar { padding: 8px; gap: 4px; }
         }
     </style>
 </head>
@@ -174,65 +153,12 @@
         <footer>
             <div class="legend-container">
                 <div class="legend-item"><div class="l-dot l-dia"></div> ☀️ Dia 07h–19h</div>
-                <div class="legend-item"><div class="l-dot l-noite"></div> 🌙 Noite 19h–07h</div>
+                <div class="legend-item"><div class="l-dot l-noite"></div> 🌙 Noite 19h–07h (dia seguinte)</div>
+                <div class="legend-item"><div class="l-dot l-coord"></div> Coordenador</div>
                 <div class="legend-item"><div class="l-dot l-today"></div> Hoje</div>
-                <div class="legend-item"><div class="l-dot l-annotated"></div> Com Anotação</div>
             </div>
             <span class="credit-footer">Desenvolvido por <strong>Felipe Souza</strong></span>
         </footer>
-    </div>
-
-    <!-- ========== MODAL DE ANOTAÇÃO ========== -->
-    <div class="modal-overlay" id="note-modal">
-        <div class="modal-content">
-            <h2 id="note-modal-title">✏️ Editar Anotação</h2>
-            <div class="modal-toolbar" id="modal-toolbar">
-                <button onclick="execNoteCmd('bold')" title="Negrito"><strong>B</strong></button>
-                <button onclick="execNoteCmd('italic')" title="Itálico"><em>I</em></button>
-                <button onclick="execNoteCmd('underline')" title="Sublinhado"><u>U</u></button>
-                <button onclick="execNoteCmd('strikeThrough')" title="Tachado"><s>S</s></button>
-                <div class="separator"></div>
-                <label title="Cor do texto"><input type="color" id="modal-text-color" value="#000000" onchange="execNoteCmd('foreColor', this.value)"></label>
-                <label title="Cor de fundo"><input type="color" id="modal-bg-color" value="#FFFF00" onchange="execNoteCmd('hiliteColor', this.value)"></label>
-                <div class="separator"></div>
-                <select id="modal-font-select" onchange="execNoteCmd('fontName', this.value)">
-                    <option value="Arial">Arial</option>
-                    <option value="Times New Roman">Times</option>
-                    <option value="Courier New">Courier</option>
-                    <option value="Georgia">Georgia</option>
-                    <option value="Verdana">Verdana</option>
-                </select>
-                <select id="modal-font-size" onchange="execNoteCmd('fontSize', this.value)">
-                    <option value="1">Pequeno</option>
-                    <option value="3" selected>Médio</option>
-                    <option value="5">Grande</option>
-                    <option value="7">Muito Grande</option>
-                </select>
-                <div class="separator"></div>
-                <button onclick="execNoteCmd('justifyLeft')" title="Esquerda">◄</button>
-                <button onclick="execNoteCmd('justifyCenter')" title="Centralizar">◄►</button>
-                <button onclick="execNoteCmd('justifyRight')" title="Direita">►</button>
-                <button onclick="execNoteCmd('justifyFull')" title="Justificar">≡</button>
-                <div class="separator"></div>
-                <button onclick="execNoteCmd('insertUnorderedList')" title="Lista com marcadores">•</button>
-                <button onclick="execNoteCmd('insertOrderedList')" title="Lista numerada">1.</button>
-                <div class="separator"></div>
-                <button onclick="execNoteCmd('removeFormat')" class="btn-clear" title="Limpar formatação">✕</button>
-            </div>
-            <div class="modal-editor" id="modal-editor" contenteditable="true"></div>
-            <div class="modal-actions">
-                <div class="left-group">
-                    <label>Repetir por</label>
-                    <input type="number" id="repeat-days" value="10" min="1" max="500">
-                    <label>dias</label>
-                    <button id="cancel-repeat-btn" title="Apagar esta anotação em todos os dias seguidos que tenham o mesmo texto">🗑️ Cancelar</button>
-                </div>
-                <div class="right-group">
-                    <button class="btn-cancel-modal" id="modal-cancel-btn">Cancelar</button>
-                    <button class="btn-save-modal" id="modal-save-btn">💾 Salvar</button>
-                </div>
-            </div>
-        </div>
     </div>
 
     <!-- ========== MODAL DE EDIÇÃO DA ESCALA ========== -->
@@ -240,8 +166,8 @@
         <div class="modal-content">
             <h2>📝 Editar Escala</h2>
             <p class="intro">
-                Cada equipe trabalha <strong>2 dias seguidos</strong> (12h) e folga <strong>2 dias</strong>.<br>
-                Escreva os nomes separados por vírgula e escolha o <strong>1º dia de trabalho</strong> de cada equipe.
+                Cada pessoa trabalha <strong>2 dias seguidos</strong> (12h) e folga <strong>2 dias</strong>.<br>
+                Troque os nomes (separados por vírgula) e o <strong>1º dia de trabalho</strong> de cada grupo.
             </p>
             <div id="teams-editor"></div>
             <div class="modal-buttons">
@@ -266,28 +192,56 @@
 
         import { initializeApp } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-app.js";
         import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-auth.js";
-        import { getFirestore, collection, doc, getDocs, getDoc, setDoc, deleteDoc, deleteField, writeBatch, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-firestore.js";
+        import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-firestore.js";
 
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
         const db = getFirestore(app);
-
         let sessionUser = null;
-        let notesCache = {};
-        const saveTimers = new Map();
 
-        // ========== CONFIGURAÇÃO DA ESCALA ==========
-        // Cada equipe: trabalha 2 dias seguidos e folga 2 (ciclo de 4 dias).
-        // tipo "dia"   = 07h às 19h
-        // tipo "noite" = 19h às 07h (do dia seguinte)
-        // "inicio" = primeiro dia de trabalho da equipe (AAAA-MM-DD)
+        // LOGIC-START
+        // Cada grupo trabalha 2 dias seguidos e folga 2 (ciclo de 4 dias).
+        // turno "dia"   = 07h às 19h do próprio dia
+        // turno "noite" = 19h do dia até 07h do dia seguinte
+        // papel "coord" = coordenador do turno (em destaque) | "assist" = assistentes
+        // inicio = primeiro dia de trabalho do grupo (AAAA-MM-DD)
         const DEFAULT_TEAMS = [
-            { id: "diaA",   tipo: "dia",   label: "Equipe Dia A",   nomes: ["Nome 1"], inicio: "2026-12-01" },
-            { id: "diaB",   tipo: "dia",   label: "Equipe Dia B",   nomes: ["Nome 2"], inicio: "2026-12-03" },
-            { id: "noiteA", tipo: "noite", label: "Equipe Noite A", nomes: ["Nome 3"], inicio: "2026-12-01" },
-            { id: "noiteB", tipo: "noite", label: "Equipe Noite B", nomes: ["Nome 4"], inicio: "2026-12-03" }
+            { id: "dia_c1", turno: "dia",   papel: "coord",  label: "Coordenador 1", nomes: ["Alex"],                 inicio: "2026-11-24" },
+            { id: "dia_c2", turno: "dia",   papel: "coord",  label: "Coordenador 2", nomes: ["Daniel"],               inicio: "2026-11-22" },
+            { id: "dia_a1", turno: "dia",   papel: "assist", label: "Assistentes 1", nomes: ["Leonardo", "Hugo"],     inicio: "2026-11-21" },
+            { id: "dia_a2", turno: "dia",   papel: "assist", label: "Assistentes 2", nomes: ["Vitor", "Felipe G"],    inicio: "2026-11-23" },
+            { id: "noi_c1", turno: "noite", papel: "coord",  label: "Coordenador 1", nomes: ["Maggessi"],             inicio: "2026-11-24" },
+            { id: "noi_c2", turno: "noite", papel: "coord",  label: "Coordenador 2", nomes: ["Marcio"],               inicio: "2026-11-22" },
+            { id: "noi_a1", turno: "noite", papel: "assist", label: "Assistentes 1", nomes: ["Diego", "Vinicius"],    inicio: "2026-11-21" },
+            { id: "noi_a2", turno: "noite", papel: "assist", label: "Assistentes 2", nomes: ["Jackson", "Ricardo"],   inicio: "2026-11-22" },
+            { id: "noi_a3", turno: "noite", papel: "assist", label: "Assistentes 3", nomes: ["Matheus", "Felipe S"],  inicio: "2026-11-23" }
         ];
-        const CONFIG_DOC = ["config", "escala12x36"];
+
+        function mod(n, m) { return ((n % m) + m) % m; }
+
+        function daysFromISO(iso, y, m, d) {
+            const [iy, im, id] = iso.split("-").map(Number);
+            return Math.round((Date.UTC(y, m, d) - Date.UTC(iy, im - 1, id)) / 86400000);
+        }
+
+        // Trabalha nos dias 0 e 1 do ciclo de 4 dias
+        function teamWorksOn(team, y, m, d) {
+            return mod(daysFromISO(team.inicio, y, m, d), 4) < 2;
+        }
+
+        function getShiftsForDate(teams, y, m, d) {
+            const out = { dia: { coord: [], assist: [] }, noite: { coord: [], assist: [] } };
+            teams.forEach(t => {
+                if (!t.nomes || t.nomes.length === 0) return;
+                if (!teamWorksOn(t, y, m, d)) return;
+                out[t.turno][t.papel].push(...t.nomes);
+            });
+            ["dia", "noite"].forEach(s => ["coord", "assist"].forEach(p => { out[s][p] = [...new Set(out[s][p])]; }));
+            return out;
+        }
+        // LOGIC-END
+
+        const CONFIG_DOC = ["config", "escala12x36_v2"];
         let teams = JSON.parse(JSON.stringify(DEFAULT_TEAMS));
 
         const monthNamesList = ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
@@ -303,34 +257,8 @@
             const light = 38 + Math.abs(hash % 12);
             return `hsl(${hue}, ${sat}%, ${light}%)`;
         }
-
         function escapeHtml(text) {
             return String(text ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#039;");
-        }
-        function mod(n, m) { return ((n % m) + m) % m; }
-        function noteKey(y, m, d) { return `${y}_${m}_${d}`; }
-        function dateFromNoteKey(key) { const [y, m, d] = key.split("_").map(Number); return new Date(y, m, d); }
-        function pad(n) { return String(n).padStart(2, "0"); }
-        function todayISO() { const t = new Date(); return `${t.getFullYear()}-${pad(t.getMonth()+1)}-${pad(t.getDate())}`; }
-
-        function daysFromISO(iso, y, m, d) {
-            const [iy, im, id] = (iso || todayISO()).split("-").map(Number);
-            return Math.round((Date.UTC(y, m, d) - Date.UTC(iy, im - 1, id)) / 86400000);
-        }
-
-        // Trabalha nos dias 0 e 1 do ciclo de 4 dias (2 trabalha, 2 folga)
-        function teamWorksOn(team, y, m, d) {
-            return mod(daysFromISO(team.inicio, y, m, d), 4) < 2;
-        }
-
-        function getShiftsForDate(y, m, d) {
-            const dia = [], noite = [];
-            teams.forEach(t => {
-                if (!t.nomes || t.nomes.length === 0) return;
-                if (!teamWorksOn(t, y, m, d)) return;
-                (t.tipo === "dia" ? dia : noite).push(...t.nomes);
-            });
-            return { dia: [...new Set(dia)], noite: [...new Set(noite)] };
         }
 
         // ========== FIRESTORE: CONFIG ==========
@@ -339,8 +267,7 @@
             return DEFAULT_TEAMS.map(def => {
                 const found = raw.find(t => t && t.id === def.id) || {};
                 return {
-                    id: def.id,
-                    tipo: def.tipo,
+                    id: def.id, turno: def.turno, papel: def.papel,
                     label: (found.label || def.label).toString(),
                     nomes: Array.isArray(found.nomes) ? found.nomes.map(String).filter(Boolean) : def.nomes,
                     inicio: /^\d{4}-\d{2}-\d{2}$/.test(found.inicio || "") ? found.inicio : def.inicio
@@ -388,131 +315,6 @@
             return messages[code] || error?.message || "Erro inesperado.";
         }
 
-        // ========== ANOTAÇÕES ==========
-        function saveNoteToServer(dayNum, htmlContent) {
-            if (!sessionUser) return;
-            const key = noteKey(activeYear, activeMonth, dayNum);
-            notesCache[key] = htmlContent;
-            if (saveTimers.has(key)) clearTimeout(saveTimers.get(key));
-            const timer = setTimeout(async () => {
-                try {
-                    const ref = doc(db, "agenda", key);
-                    if (!htmlContent || htmlContent.trim() === '') {
-                        await deleteDoc(ref);
-                        delete notesCache[key];
-                    } else {
-                        await setDoc(ref, {
-                            nota: htmlContent,
-                            atualizadoPor: sessionUser.email || sessionUser.uid,
-                            atualizadoPorUid: sessionUser.uid,
-                            atualizadoEm: serverTimestamp(),
-                            sequenceId: deleteField()
-                        }, { merge: true });
-                    }
-                } catch (error) {
-                    console.error(`Erro ao salvar ${key}:`, error);
-                    alert("Não foi possível salvar a anotação.\n\n" + friendlyFirebaseError(error));
-                } finally {
-                    saveTimers.delete(key);
-                }
-            }, 500);
-            saveTimers.set(key, timer);
-        }
-
-        async function loadNotesFromServer() {
-            try {
-                const snapshot = await getDocs(collection(db, "agenda"));
-                notesCache = {};
-                snapshot.forEach(docSnap => {
-                    const data = docSnap.data();
-                    if (typeof data.nota === "string" && data.nota.trim()) notesCache[docSnap.id] = data.nota;
-                });
-            } catch (error) {
-                console.error("Erro ao carregar anotações:", error);
-                if (sessionUser) alert("Não foi possível carregar anotações.\n" + friendlyFirebaseError(error));
-            }
-            buildCalendar();
-        }
-
-        const noteModal = document.getElementById('note-modal');
-        const modalEditor = document.getElementById('modal-editor');
-        const modalTitle = document.getElementById('note-modal-title');
-        let currentEditingDay = null;
-
-        window.execNoteCmd = function(command, value) {
-            modalEditor.focus();
-            if (['foreColor','hiliteColor','fontName','fontSize'].includes(command)) document.execCommand(command, false, value);
-            else document.execCommand(command, false, null);
-        };
-
-        function openNoteModal(day, content) {
-            if (!sessionUser) { alert('Faça login para editar anotações.'); return; }
-            currentEditingDay = day;
-            modalTitle.textContent = `✏️ Editar Anotação - Dia ${day}`;
-            modalEditor.innerHTML = content || '';
-            noteModal.classList.add('active');
-            setTimeout(() => modalEditor.focus(), 100);
-        }
-        function closeNoteModal() {
-            noteModal.classList.remove('active');
-            modalEditor.innerHTML = '';
-            currentEditingDay = null;
-        }
-        function saveNoteFromModal() {
-            if (currentEditingDay === null) return;
-            const html = modalEditor.innerHTML.trim();
-            const content = (html === '<br>' || html === '' || html === '<div><br></div>') ? '' : html;
-            saveNoteToServer(currentEditingDay, content);
-            closeNoteModal();
-            buildCalendar();
-        }
-
-        async function cancelNoteSequenceFromModal() {
-            if (currentEditingDay === null) return;
-            const day = currentEditingDay;
-            const key = noteKey(activeYear, activeMonth, day);
-            const targetText = (notesCache[key] || '').trim();
-            if (!targetText) { alert('Esta anotação está vazia.'); return; }
-            const repeatDays = parseInt(document.getElementById('repeat-days').value) || 10;
-            if (repeatDays <= 0 || repeatDays > 500) { alert('Número de dias inválido (1-500).'); return; }
-
-            const sequenceKeys = [];
-            const cursor = new Date(activeYear, activeMonth, day);
-            for (let i = 0; i < repeatDays; i++) {
-                const k = noteKey(cursor.getFullYear(), cursor.getMonth(), cursor.getDate());
-                if ((notesCache[k] || '').trim() === targetText) sequenceKeys.push(k); else break;
-                cursor.setDate(cursor.getDate() + 1);
-            }
-            if (sequenceKeys.length === 0) { alert('Nenhum dia com esta anotação encontrado.'); return; }
-
-            const startLabel = dateFromNoteKey(sequenceKeys[0]).toLocaleDateString('pt-BR');
-            const endLabel = dateFromNoteKey(sequenceKeys[sequenceKeys.length - 1]).toLocaleDateString('pt-BR');
-            if (!confirm(`Cancelar esta anotação em ${sequenceKeys.length} dia(s)?\nDe ${startLabel} a ${endLabel}`)) return;
-
-            try {
-                for (let i = 0; i < sequenceKeys.length; i += 500) {
-                    const batch = writeBatch(db);
-                    sequenceKeys.slice(i, i + 500).forEach(k => batch.delete(doc(db, "agenda", k)));
-                    await batch.commit();
-                }
-                sequenceKeys.forEach(k => delete notesCache[k]);
-                closeNoteModal();
-                buildCalendar();
-                alert(`Cancelado em ${sequenceKeys.length} dia(s).`);
-            } catch (error) {
-                console.error('Erro ao cancelar:', error);
-                alert('Erro: ' + friendlyFirebaseError(error));
-            }
-        }
-
-        document.getElementById('modal-save-btn').addEventListener('click', saveNoteFromModal);
-        document.getElementById('modal-cancel-btn').addEventListener('click', closeNoteModal);
-        document.getElementById('cancel-repeat-btn').addEventListener('click', cancelNoteSequenceFromModal);
-        noteModal.addEventListener('click', (e) => { if (e.target === noteModal) closeNoteModal(); });
-        modalEditor.addEventListener('keydown', (e) => {
-            if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); saveNoteFromModal(); }
-        });
-
         // ========== CALENDÁRIO ==========
         const yearSelect = document.getElementById("jump-year-select");
         for (let y = 2026; y <= 2035; y++) {
@@ -523,29 +325,19 @@
             const opt = document.createElement("option"); opt.value = i; opt.innerText = m; monthSelect.appendChild(opt);
         });
 
-        function badgesHtml(names) {
-            if (names.length === 0) return `<span class="badge-empty">(vazio)</span>`;
-            return names.map(n => `<span class="badge" style="background-color:${getColorForName(n)};">${escapeHtml(n)}</span>`).join('');
-        }
-
-        function shiftsHtml(shifts) {
-            return `<div class="shift-block shift-dia"><span class="shift-label">☀️ Dia · 07h–19h</span><div class="badges-list">${badgesHtml(shifts.dia)}</div></div>` +
-                   `<div class="shift-block shift-noite"><span class="shift-label">🌙 Noite · 19h–07h</span><div class="badges-list">${badgesHtml(shifts.noite)}</div></div>`;
-        }
-
-        function bindNoteClicks(root, day) {
-            const editBtn = root.querySelector('.edit-note-btn');
-            const open = () => openNoteModal(day, notesCache[noteKey(activeYear, activeMonth, day)] || '');
-            if (editBtn) editBtn.addEventListener('click', (e) => { e.stopPropagation(); open(); });
-            const preview = root.querySelector('.note-preview');
-            if (preview) preview.addEventListener('click', open);
+        function shiftHtml(kind, data) {
+            const title = kind === "dia" ? "☀️ Dia · 07h–19h" : "🌙 Noite · 19h–07h";
+            const coord = data.coord.length
+                ? data.coord.map(n => `<span class="coord"><small>COORDENADOR</small>${escapeHtml(n)}</span>`).join("")
+                : `<span class="coord-empty">(sem coordenador)</span>`;
+            const assist = data.assist.map(n => `<span class="badge" style="background-color:${getColorForName(n)};">${escapeHtml(n)}</span>`).join("");
+            return `<div class="shift-block shift-${kind}"><span class="shift-label">${title}</span>${coord}<div class="badges-list">${assist}</div></div>`;
         }
 
         function buildCalendar() {
             const firstDay = new Date(activeYear, activeMonth, 1).getDay();
             const daysInMonth = new Date(activeYear, activeMonth + 1, 0).getDate();
             const today = new Date();
-            const isEditable = !!sessionUser;
 
             document.getElementById("month-label").innerText = monthNamesList[activeMonth];
             document.getElementById("year-label").innerText = activeYear;
@@ -569,25 +361,15 @@
                         hasData = true;
                         const cur = dayNum;
                         const isToday = cur === today.getDate() && activeYear === today.getFullYear() && activeMonth === today.getMonth();
-                        const shifts = getShiftsForDate(activeYear, activeMonth, cur);
-                        const savedNote = notesCache[noteKey(activeYear, activeMonth, cur)] || "";
-                        const hasNote = savedNote.trim() !== '';
+                        const shifts = getShiftsForDate(teams, activeYear, activeMonth, cur);
+                        const inner = shiftHtml("dia", shifts.dia) + shiftHtml("noite", shifts.noite);
 
                         if (isToday) td.classList.add("today-cell");
-                        if (hasNote && !isToday) td.classList.add("annotated-cell");
-
-                        td.innerHTML = `<div class="date-row"><div class="date-num">${cur}</div>${isEditable ? `<button class="edit-note-btn" title="Editar anotação">✏️</button>` : ''}</div>` +
-                            shiftsHtml(shifts) +
-                            (hasNote ? `<div class="note-preview">${savedNote}</div>` : '');
-                        if (isEditable) bindNoteClicks(td, cur);
+                        td.innerHTML = `<div class="date-num">${cur}</div>${inner}`;
 
                         const card = document.createElement("div");
                         card.className = `mobile-card ${isToday ? 'today-card' : ''}`;
-                        if (hasNote && !isToday) card.classList.add("annotated-card");
-                        card.innerHTML = `<div class="mobile-card-header"><span class="mobile-day-name">${dayNamesList[d]}</span><span class="date-num">${cur}</span>${isEditable ? `<button class="edit-note-btn" title="Editar">✏️</button>` : ''}</div>` +
-                            shiftsHtml(shifts) +
-                            (hasNote ? `<div class="note-preview">${savedNote}</div>` : '');
-                        if (isEditable) bindNoteClicks(card, cur);
+                        card.innerHTML = `<div class="mobile-card-header"><span class="mobile-day-name">${dayNamesList[d]}</span><span class="date-num">${cur}</span></div>${inner}`;
                         listView.appendChild(card);
                         dayNum++;
                     }
@@ -613,7 +395,6 @@
             loginBtn.innerText = isLoading && action === "login" ? "Carregando..." : "Entrar";
             registerBtn.innerText = isLoading && action === "register" ? "Cadastrando..." : "Criar Nova Conta";
         }
-
         async function doLogin() {
             const email = emailInput.value.trim(), password = passwordInput.value;
             if (!email || !password) return alert("Preencha todos os campos!");
@@ -642,27 +423,35 @@
         const editModal = document.getElementById('edit-modal');
         const teamsEditor = document.getElementById('teams-editor');
 
-        function openEditModal() {
-            if (!sessionUser) { alert("Faça login para editar a escala."); return; }
-            teamsEditor.innerHTML = teams.map(t => `
-                <div class="team-section ${t.tipo === 'dia' ? 't-dia' : 't-noite'}" data-id="${t.id}">
-                    <h3>${t.tipo === 'dia' ? '☀️ Equipe do dia · 07h às 19h' : '🌙 Equipe da noite · 19h às 07h'}</h3>
+        function teamCardHtml(t) {
+            const isCoord = t.papel === 'coord';
+            return `
+                <div class="team-section ${isCoord ? 't-coord' : ''}" data-id="${t.id}">
+                    <h3>${isCoord ? '⭐ Coordenador' : '👥 Assistentes'}</h3>
                     <div class="field-row">
                         <div class="field">
-                            <label>Nome da equipe</label>
-                            <input type="text" class="f-label" value="${escapeHtml(t.label)}">
+                            <label>${isCoord ? 'Nome do coordenador' : 'Nomes (separe por vírgula)'}</label>
+                            <input type="text" class="f-nomes" placeholder="${isCoord ? 'Ex.: Alex' : 'Ex.: Maria, João'}" value="${escapeHtml((t.nomes || []).join(', '))}">
                         </div>
                         <div class="field small">
                             <label>1º dia de trabalho</label>
                             <input type="date" class="f-inicio" value="${escapeHtml(t.inicio)}">
                         </div>
                     </div>
-                    <div class="field" style="margin-top:10px;">
-                        <label>Nomes (separe por vírgula)</label>
-                        <input type="text" class="f-nomes" placeholder="Ex.: Maria, João" value="${escapeHtml((t.nomes || []).join(', '))}">
-                    </div>
-                </div>`).join('') +
-                `<div class="helper">Deixe os nomes em branco para uma equipe não aparecer na escala. As equipes A e B de cada turno se revezam: use datas de início com 2 dias de diferença (ex.: 01/12 e 03/12).</div>`;
+                </div>`;
+        }
+
+        function openEditModal() {
+            if (!sessionUser) { alert("Faça login para editar a escala."); return; }
+            const groups = [
+                { turno: "dia",   cls: "g-dia",   title: "☀️ Turno do dia · 07h às 19h" },
+                { turno: "noite", cls: "g-noite", title: "🌙 Turno da noite · 19h às 07h (dia seguinte)" }
+            ];
+            teamsEditor.innerHTML = groups.map(g =>
+                `<div class="group-title ${g.cls}">${g.title}</div>` +
+                teams.filter(t => t.turno === g.turno).map(teamCardHtml).join("")
+            ).join("") +
+            `<div class="helper">Deixe os nomes em branco para um grupo não aparecer. Os dois coordenadores de cada turno se revezam (um começa 2 dias depois do outro), e as turmas de assistentes seguem a mesma lógica de 2 dias de trabalho e 2 de folga.</div>`;
             editModal.classList.add('active');
         }
         function closeEditModal() { editModal.classList.remove('active'); }
@@ -672,13 +461,7 @@
             const newTeams = teams.map(t => {
                 const box = teamsEditor.querySelector(`[data-id="${t.id}"]`);
                 const nomes = box.querySelector('.f-nomes').value.split(/[,;\n]/).map(s => s.trim()).filter(Boolean);
-                return {
-                    id: t.id,
-                    tipo: t.tipo,
-                    label: box.querySelector('.f-label').value.trim() || t.label,
-                    nomes,
-                    inicio: box.querySelector('.f-inicio').value || t.inicio
-                };
+                return { id: t.id, turno: t.turno, papel: t.papel, label: t.label, nomes, inicio: box.querySelector('.f-inicio').value || t.inicio };
             });
             if (await saveStaffConfig(newTeams)) {
                 closeEditModal();
@@ -723,7 +506,6 @@
         };
 
         onAuthStateChanged(auth, async (user) => {
-            await loadStaffConfig();
             if (user) {
                 sessionUser = user;
                 authScreen.style.display = 'none';
@@ -735,8 +517,11 @@
                 calendarScreen.style.display = 'flex';
                 editStaffBtn.style.display = 'none';
             }
-            await loadNotesFromServer();
+            await loadStaffConfig();
+            buildCalendar();
         });
+
+        buildCalendar();
     </script>
 </body>
 </html>
