@@ -90,6 +90,26 @@
         .l-dia { background: var(--dia-bg); border: 2px solid #94A3B8; } .l-noite { background: var(--noite-bg); border: 2px solid #64748B; }
         .l-today { background-color: #F1F5F9; border: 2px solid #64748B; } .l-coord { background: #64748B; border: 2px solid #334155; }
         .credit-footer { font-size: 11px; color: var(--text-muted); }
+        .add-note-btn { position: absolute; right: 14px; top: 9px; width: 32px; height: 32px; background: rgba(255,255,255,0.2); color: #FFF; border: none; border-radius: 6px; font-size: 22px; line-height: 1; font-weight: 700; cursor: pointer; letter-spacing: 0; }
+        .logout-btn { right: 54px !important; }
+        .calendar-grid-table td.has-note { background-color: #FEF3C7 !important; }
+        .mobile-card.has-note { background-color: #FEF3C7 !important; }
+        .note-mark { font-size: 9px; color: #B45309; margin-left: 4px; vertical-align: middle; }
+        .l-note { background: #FEF3C7; border: 2px solid #D97706; }
+        .log-link { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; text-decoration: underline; }
+        .notes-section { border-top: 1px solid var(--border-color); background: #FFF; padding: 8px 14px; }
+        .notes-section summary { cursor: pointer; font-size: 12px; font-weight: 800; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.5px; }
+        .note-item { border: 1px solid #FDE68A; background: #FFFBEB; border-radius: 8px; padding: 8px 10px; margin-top: 8px; }
+        .note-head { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--text-muted); }
+        .note-head strong { color: var(--text-main); }
+        .note-del { margin-left: auto; background: #E2E8F0; border: none; border-radius: 6px; padding: 4px 10px; font-size: 11px; font-weight: 700; color: #475569; cursor: pointer; }
+        .note-text { margin-top: 4px; font-size: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
+        .note-modal-box { max-width: 420px; }
+        .note-field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+        .note-field label { font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--text-muted); }
+        .note-field input, .note-field textarea { border: 1px solid var(--dia-border); border-radius: 8px; padding: 9px 10px; font-size: 15px; font-family: inherit; width: 100%; }
+        .note-field textarea { min-height: 90px; resize: vertical; }
+        .note-error { color: #B91C1C; font-size: 13px; min-height: 16px; }
         .filter-control { display: flex; }
         .filter-panel { display: none; padding: 10px 14px; background: #FFF; border-bottom: 1px solid var(--border-color); }
         .filter-panel.open { display: block; }
@@ -160,6 +180,7 @@
     <div class="calendar-container" id="calendar-screen">
         <div class="top-bar-header">
             Escala 12h
+            <button class="add-note-btn" id="add-note-btn" title="Adicionar anotação" aria-label="Adicionar anotação">+</button>
             <button class="logout-btn" id="logout-btn">Sair</button>
         </div>
         <header>
@@ -204,13 +225,20 @@
             <div class="mobile-list-view" id="main-list-view"></div>
         </div>
 
+        <details class="notes-section" id="notes-section">
+            <summary id="notes-summary">Anotações do mês (0)</summary>
+            <div id="notes-list"></div>
+        </details>
+
         <footer>
             <div class="legend-container">
                 <div class="legend-item"><div class="l-dot l-dia"></div> Dia 07h–19h</div>
                 <div class="legend-item"><div class="l-dot l-noite"></div> Noite 19h–07h (dia seguinte)</div>
                 <div class="legend-item"><div class="l-dot l-coord"></div> Coordenador</div>
                 <div class="legend-item"><div class="l-dot l-today"></div> Hoje</div>
+                <div class="legend-item"><div class="l-dot l-note"></div> Anotação</div>
             </div>
+            <a class="log-link" href="log.html">Histórico de anotações</a>
             <span class="credit-footer">Desenvolvido por <strong>Felipe Souza</strong></span>
         </footer>
     </div>
@@ -231,6 +259,33 @@
         </div>
     </div>
 
+    <!-- ========== MODAIS DE ANOTAÇÃO ========== -->
+    <div class="modal-overlay" id="note-modal">
+        <div class="modal-content note-modal-box">
+            <h2>Nova anotação</h2>
+            <div class="note-field"><label for="note-date">Dia</label><input type="date" id="note-date"></div>
+            <div class="note-field"><label for="note-author">Seu nome</label><input type="text" id="note-author" maxlength="40" placeholder="Quem está escrevendo"></div>
+            <div class="note-field"><label for="note-text">Anotação</label><textarea id="note-text" maxlength="500" placeholder="Escreva aqui"></textarea></div>
+            <div class="note-error" id="note-error"></div>
+            <div class="modal-buttons">
+                <button class="btn-cancel" id="note-cancel-btn">Cancelar</button>
+                <button class="btn-save" id="note-save-btn">Salvar</button>
+            </div>
+        </div>
+    </div>
+    <div class="modal-overlay" id="note-del-modal">
+        <div class="modal-content note-modal-box">
+            <h2>Apagar anotação</h2>
+            <div class="note-item" id="note-del-preview" style="margin-top:0;margin-bottom:10px"></div>
+            <div class="note-field"><label for="note-del-author">Seu nome</label><input type="text" id="note-del-author" maxlength="40" placeholder="Quem está apagando"></div>
+            <div class="note-error" id="note-del-error"></div>
+            <div class="modal-buttons">
+                <button class="btn-cancel" id="note-del-cancel-btn">Cancelar</button>
+                <button class="btn-save" id="note-del-confirm-btn">Apagar</button>
+            </div>
+        </div>
+    </div>
+
     <script type="module">
         // ========== CONFIGURAÇÃO FIREBASE ==========
         const firebaseConfig = {
@@ -246,7 +301,7 @@
 
         import { initializeApp } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-app.js";
         import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-auth.js";
-        import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-firestore.js";
+        import { getFirestore, doc, getDoc, setDoc, collection, addDoc, deleteDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-firestore.js";
 
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
@@ -426,6 +481,7 @@
             const today = new Date();
             renderFilterPanel();
             const fActive = filterActive();
+            const nmap = notesByDay();
 
             document.getElementById("month-label").innerText = monthNamesList[activeMonth];
             document.getElementById("year-label").innerText = activeYear;
@@ -453,13 +509,16 @@
                         const inner = shiftHtml("dia", shifts.dia) + shiftHtml("noite", shifts.noite);
                         const anyVisible = [...shifts.dia.coord, ...shifts.dia.assist, ...shifts.noite.coord, ...shifts.noite.assist].some(n => !hiddenNames.has(n));
 
+                        const dn = nmap[dayKey(activeYear, activeMonth, cur)];
+                        const mark = dn ? `<span class="note-mark" title="Tem anotação">●</span>` : "";
+                        if (dn) td.classList.add("has-note");
                         if (isToday) td.classList.add("today-cell");
                         if (fActive && !anyVisible) td.classList.add("dim-cell");
-                        td.innerHTML = `<div class="date-num">${cur}</div>${inner}`;
+                        td.innerHTML = `<div class="date-num">${cur}${mark}</div>${inner}`;
 
                         const card = document.createElement("div");
-                        card.className = `mobile-card ${isToday ? 'today-card' : ''}`;
-                        card.innerHTML = `<div class="mobile-card-header"><span class="mobile-day-name">${dayNamesList[d]}</span><span class="date-num">${cur}</span></div>${inner}`;
+                        card.className = `mobile-card ${isToday ? 'today-card' : ''}${dn ? ' has-note' : ''}`;
+                        card.innerHTML = `<div class="mobile-card-header"><span class="mobile-day-name">${dayNamesList[d]}</span><span class="date-num">${cur}${mark}</span></div>${inner}`;
                         if (!fActive || anyVisible) listView.appendChild(card);
                         dayNum++;
                     }
@@ -469,6 +528,7 @@
                 if (dayNum > daysInMonth) break;
             }
             if (!listView.children.length) listView.innerHTML = '<div class="filter-empty">Nenhum dia com os nomes selecionados neste mês.</div>';
+            renderNotes();
         }
 
         // ========== LOGIN ==========
@@ -608,6 +668,83 @@
             if (hiddenNames.has(n)) hiddenNames.delete(n); else hiddenNames.add(n);
             saveHidden(); buildCalendar();
         });
+
+        // ========== ANOTAÇÕES (sem login; tudo registrado em "logs") ==========
+        const NOTE_NAME_KEY = "escala_nome_autor";
+        let notes = [];
+        const dayKey = (y, m, d) => `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+        const fmtDate = k => { const [y, m, d] = k.split("-"); return `${d}/${m}/${y}`; };
+        function notesByDay() { const m = {}; notes.forEach(n => (m[n.data] = m[n.data] || []).push(n)); return m; }
+        function getSavedName() { try { return localStorage.getItem(NOTE_NAME_KEY) || ""; } catch (e) { return ""; } }
+        function saveName(v) { try { localStorage.setItem(NOTE_NAME_KEY, v); } catch (e) {} }
+        function renderNotes() {
+            const prefix = `${activeYear}-${String(activeMonth + 1).padStart(2, "0")}-`;
+            const list = notes.filter(n => (n.data || "").startsWith(prefix))
+                .sort((a, b) => a.data.localeCompare(b.data) || ((a.criadoEm && a.criadoEm.seconds) || 0) - ((b.criadoEm && b.criadoEm.seconds) || 0));
+            document.getElementById("notes-summary").innerText = `Anotações de ${monthNamesList[activeMonth]} (${list.length})`;
+            document.getElementById("notes-list").innerHTML = list.length
+                ? list.map(n => `<div class="note-item"><div class="note-head"><strong>${fmtDate(n.data)}</strong><span>por ${escapeHtml(n.autor || "?")}</span><button type="button" class="note-del" data-id="${escapeHtml(n.id)}">Apagar</button></div><div class="note-text">${escapeHtml(n.texto || "")}</div></div>`).join("")
+                : `<div class="filter-empty">Nenhuma anotação neste mês.</div>`;
+        }
+        onSnapshot(collection(db, "notas"), snap => {
+            notes = snap.docs.map(d => ({ id: d.id, ...d.data({ serverTimestamps: "estimate" }) }));
+            buildCalendar();
+        }, err => console.warn("notas:", err.code));
+
+        const noteModal = document.getElementById("note-modal");
+        const delModal = document.getElementById("note-del-modal");
+        let pendingDelete = null;
+        document.getElementById("add-note-btn").onclick = () => {
+            const t = new Date();
+            document.getElementById("note-date").value = dayKey(t.getFullYear(), t.getMonth(), t.getDate());
+            document.getElementById("note-author").value = getSavedName();
+            document.getElementById("note-text").value = "";
+            document.getElementById("note-error").innerText = "";
+            noteModal.classList.add("active");
+        };
+        document.getElementById("note-cancel-btn").onclick = () => noteModal.classList.remove("active");
+        document.getElementById("note-save-btn").onclick = async () => {
+            const btn = document.getElementById("note-save-btn"), err = document.getElementById("note-error");
+            const data = document.getElementById("note-date").value;
+            const autor = document.getElementById("note-author").value.trim();
+            const texto = document.getElementById("note-text").value.trim();
+            if (!data || !autor || !texto) { err.innerText = "Preencha o dia, seu nome e a anotação."; return; }
+            btn.disabled = true; err.innerText = "";
+            try {
+                saveName(autor);
+                const ref = await addDoc(collection(db, "notas"), { data, texto, autor, criadoEm: serverTimestamp() });
+                await addDoc(collection(db, "logs"), { acao: "criou", noteId: ref.id, data, texto, autor, em: serverTimestamp() });
+                const [y, m] = data.split("-").map(Number);
+                activeYear = y; activeMonth = m - 1;
+                noteModal.classList.remove("active");
+                buildCalendar();
+            } catch (e) { console.error(e); err.innerText = "Não foi possível salvar (" + (e.code || "erro") + ")."; }
+            finally { btn.disabled = false; }
+        };
+        document.getElementById("notes-list").addEventListener("click", (e) => {
+            const b = e.target.closest(".note-del"); if (!b) return;
+            pendingDelete = notes.find(n => n.id === b.dataset.id); if (!pendingDelete) return;
+            document.getElementById("note-del-preview").innerHTML = `<div class="note-head"><strong>${fmtDate(pendingDelete.data)}</strong><span>por ${escapeHtml(pendingDelete.autor || "?")}</span></div><div class="note-text">${escapeHtml(pendingDelete.texto || "")}</div>`;
+            document.getElementById("note-del-author").value = getSavedName();
+            document.getElementById("note-del-error").innerText = "";
+            delModal.classList.add("active");
+        });
+        document.getElementById("note-del-cancel-btn").onclick = () => delModal.classList.remove("active");
+        document.getElementById("note-del-confirm-btn").onclick = async () => {
+            const btn = document.getElementById("note-del-confirm-btn"), err = document.getElementById("note-del-error");
+            const autor = document.getElementById("note-del-author").value.trim();
+            if (!autor) { err.innerText = "Informe seu nome."; return; }
+            if (!pendingDelete) return;
+            btn.disabled = true; err.innerText = "";
+            try {
+                saveName(autor);
+                const n = pendingDelete;
+                await addDoc(collection(db, "logs"), { acao: "apagou", noteId: n.id, data: n.data, texto: n.texto, autor, autorOriginal: n.autor || "", em: serverTimestamp() });
+                await deleteDoc(doc(db, "notas", n.id));
+                delModal.classList.remove("active");
+            } catch (e) { console.error(e); err.innerText = "Não foi possível apagar (" + (e.code || "erro") + ")."; }
+            finally { btn.disabled = false; }
+        };
 
         onAuthStateChanged(auth, async (user) => {
             if (user) {
