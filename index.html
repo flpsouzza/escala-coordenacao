@@ -92,8 +92,14 @@
         .credit-footer { font-size: 11px; color: var(--text-muted); }
         #edit-staff-btn { display: none; }
         @media (max-width: 768px) {
+            /* Login compacto no topo (só mobile) */
+            body { flex-direction: column; align-items: stretch; padding: 6px; }
+            .auth-container { max-width: none; margin-top: 0; margin-bottom: 8px; padding: 8px; border-radius: 10px; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+            .auth-container h2, .auth-divider { display: none; }
+            .auth-container .auth-input { flex: 1 1 130px; width: auto; min-width: 0; padding: 8px 10px; font-size: 14px; }
+            .auth-container .auth-btn { flex: 1 1 45%; width: auto; padding: 8px; font-size: 13px; margin-top: 0; }
             .calendar-grid-table { min-width: 680px; } .badge { font-size: 9px; padding: 2px 6px; } .modal-content { padding: 16px; }
-            .top-bar-header { font-size: 14px; } .title-block .month-title { font-size: 24px; } .auth-container { padding: 20px; margin-top: 20px; }
+            .top-bar-header { font-size: 14px; } .title-block .month-title { font-size: 24px; }
         }
         @media (max-width: 480px) {
             .calendar-grid-table { min-width: 560px; } .badge { font-size: 8px; padding: 1px 4px; } .btn-action { font-size: 11px; padding: 6px 10px; } .toolbar { padding: 8px; gap: 4px; }
